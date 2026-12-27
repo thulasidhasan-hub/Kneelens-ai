@@ -25,7 +25,6 @@ jobs:
       - name: Install & Build
         working-directory: ./frontend
         env:
-          NEXT_PUBLIC_API_URL: "env:
           NEXT_PUBLIC_API_URL: "https://kneelens-ai.onrender.com"
         run: |
           npm ci
