@@ -60,7 +60,7 @@ interface Analysis {
   reviewer_comments: string;
 }
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://kneelens-ai.onrender.com";
 
 const DEMO_ACCOUNTS = [
   { label: "Ortho Doctor", u: "doctor", p: "doctor123" },
