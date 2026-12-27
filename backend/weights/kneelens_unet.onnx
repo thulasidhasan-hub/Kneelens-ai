@@ -1,0 +1,2354 @@
+
+pytorch2.14.1+cu130:Ë…
+
+ò
+	input_mri
+model.0.residual.weight
+model.0.residual.biasconv2dnode_conv2d"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jﬁ
+	namespace–: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.residual: torch.nn.modules.conv.Conv2d/conv2d: aten.conv2d.defaultJ◊
+pkg.torch.onnx.class_hierarchy¥['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J»
+pkg.torch.onnx.fx_node≠%conv2d : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%x, %p_model_0_residual_weight, %p_model_0_residual_bias, [2, 2], [1, 1]), kwargs = {})JT
+pkg.torch.onnx.name_scopes6['', 'model', 'model.0', 'model.0.residual', 'conv2d']JÓ
+pkg.torch.onnx.stack_traceœFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 316, in forward
+    res: torch.Tensor = self.residual(x)  # create the additive residual from x
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+º
+	input_mri
+model.0.conv.unit0.conv.weight
+model.0.conv.unit0.conv.biasconv2d_1node_conv2d_1"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jﬁ
+	namespace–: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.conv: torch.nn.modules.container.Sequential/model.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.0.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_1: aten.conv2d.defaultJ≤
+pkg.torch.onnx.class_hierarchyè['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jÿ
+pkg.torch.onnx.fx_nodeΩ%conv2d_1 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%x, %p_model_0_conv_unit0_conv_weight, %p_model_0_conv_unit0_conv_bias, [2, 2], [1, 1]), kwargs = {})JÉ
+pkg.torch.onnx.name_scopese['', 'model', 'model.0', 'model.0.conv', 'model.0.conv.unit0', 'model.0.conv.unit0.conv', 'conv2d_1']JÂ
+pkg.torch.onnx.stack_trace∆File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+‚
+conv2d_1
+val_3
+val_7instance_normnode_instance_norm"InstanceNormalization*
+epsilon¨≈'7†J∑
+	namespace©: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.conv: torch.nn.modules.container.Sequential/model.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.0.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.0.conv.unit0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm: aten.instance_norm.defaultJ
+pkg.torch.onnx.class_hierarchyÕ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J»
+pkg.torch.onnx.fx_node≠%instance_norm : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_1, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})J§
+pkg.torch.onnx.name_scopesÖ['', 'model', 'model.0', 'model.0.conv', 'model.0.conv.unit0', 'model.0.conv.unit0.adn', 'model.0.conv.unit0.adn.N', 'instance_norm']J€
+pkg.torch.onnx.stack_traceºFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+ÿ
+instance_norm
+val_9prelu
+node_prelu"PReluJú
+	namespaceé: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.conv: torch.nn.modules.container.Sequential/model.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.0.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.0.conv.unit0.adn.A: torch.nn.modules.activation.PReLU/prelu: aten.prelu.defaultJ›
+pkg.torch.onnx.class_hierarchy∫['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J∞
+pkg.torch.onnx.fx_nodeï%prelu : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm, %p_model_0_conv_unit0_adn_a_weight), kwargs = {})Jõ
+pkg.torch.onnx.name_scopes}['', 'model', 'model.0', 'model.0.conv', 'model.0.conv.unit0', 'model.0.conv.unit0.adn', 'model.0.conv.unit0.adn.A', 'prelu']J’
+pkg.torch.onnx.stack_trace∂File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+º
+prelu
+model.0.conv.unit1.conv.weight
+model.0.conv.unit1.conv.biasconv2d_2node_conv2d_2"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jﬁ
+	namespace–: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.conv: torch.nn.modules.container.Sequential/model.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.0.conv.unit1.conv: torch.nn.modules.conv.Conv2d/conv2d_2: aten.conv2d.defaultJ≤
+pkg.torch.onnx.class_hierarchyè['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J‹
+pkg.torch.onnx.fx_node¡%conv2d_2 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu, %p_model_0_conv_unit1_conv_weight, %p_model_0_conv_unit1_conv_bias, [1, 1], [1, 1]), kwargs = {})JÉ
+pkg.torch.onnx.name_scopese['', 'model', 'model.0', 'model.0.conv', 'model.0.conv.unit1', 'model.0.conv.unit1.conv', 'conv2d_2']JÂ
+pkg.torch.onnx.stack_trace∆File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+Ï
+conv2d_2
+val_3
+val_7instance_norm_1node_instance_norm_1"InstanceNormalization*
+epsilon¨≈'7†Jπ
+	namespace´: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.conv: torch.nn.modules.container.Sequential/model.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.0.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.0.conv.unit1.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_1: aten.instance_norm.defaultJ
+pkg.torch.onnx.class_hierarchyÕ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J 
+pkg.torch.onnx.fx_nodeØ%instance_norm_1 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_2, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})J¶
+pkg.torch.onnx.name_scopesá['', 'model', 'model.0', 'model.0.conv', 'model.0.conv.unit1', 'model.0.conv.unit1.adn', 'model.0.conv.unit1.adn.N', 'instance_norm_1']J€
+pkg.torch.onnx.stack_traceºFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+Á
+instance_norm_1
+val_18prelu_1node_prelu_1"PReluJû
+	namespaceê: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/model.0.conv: torch.nn.modules.container.Sequential/model.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.0.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.0.conv.unit1.adn.A: torch.nn.modules.activation.PReLU/prelu_1: aten.prelu.defaultJ›
+pkg.torch.onnx.class_hierarchy∫['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J¥
+pkg.torch.onnx.fx_nodeô%prelu_1 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_1, %p_model_0_conv_unit1_adn_a_weight), kwargs = {})Jù
+pkg.torch.onnx.name_scopes['', 'model', 'model.0', 'model.0.conv', 'model.0.conv.unit1', 'model.0.conv.unit1.adn', 'model.0.conv.unit1.adn.A', 'prelu_1']J’
+pkg.torch.onnx.stack_trace∂File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+ã
+prelu_1
+conv2daddnode_add"AddJ®
+	namespaceö: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.0: monai.networks.blocks.convolutions.ResidualUnit/add: aten.add.TensorJ≥
+pkg.torch.onnx.class_hierarchyê['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jâ
+pkg.torch.onnx.fx_nodeo%add : [num_users=3] = call_function[target=torch.ops.aten.add.Tensor](args = (%prelu_1, %conv2d), kwargs = {})J=
+pkg.torch.onnx.name_scopes['', 'model', 'model.0', 'add']J∑
+pkg.torch.onnx.stack_traceòFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+˜
+add
+#model.1.submodule.0.residual.weight
+!model.1.submodule.0.residual.biasconv2d_3node_conv2d_3"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†JÏ
+	namespaceﬁ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.residual: torch.nn.modules.conv.Conv2d/conv2d_3: aten.conv2d.defaultJµ
+pkg.torch.onnx.class_hierarchyí['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J‰
+pkg.torch.onnx.fx_node…%conv2d_3 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%add, %p_model_1_submodule_0_residual_weight, %p_model_1_submodule_0_residual_bias, [2, 2], [1, 1]), kwargs = {})Jé
+pkg.torch.onnx.name_scopesp['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.residual', 'conv2d_3']JÙ
+pkg.torch.onnx.stack_trace’File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 316, in forward
+    res: torch.Tensor = self.residual(x)  # create the additive residual from x
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+¡
+add
+*model.1.submodule.0.conv.unit0.conv.weight
+(model.1.submodule.0.conv.unit0.conv.biasconv2d_4node_conv2d_4"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†JÇ
+	namespaceÙ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.0.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_4: aten.conv2d.defaultJê
+pkg.torch.onnx.class_hierarchyÌ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JÚ
+pkg.torch.onnx.fx_node◊%conv2d_4 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%add, %p_model_1_submodule_0_conv_unit0_conv_weight, %p_model_1_submodule_0_conv_unit0_conv_bias, [2, 2], [1, 1]), kwargs = {})J‘
+pkg.torch.onnx.name_scopesµ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.conv', 'model.1.submodule.0.conv.unit0', 'model.1.submodule.0.conv.unit0.conv', 'conv2d_4']JÎ
+pkg.torch.onnx.stack_traceÃFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ﬁ
+conv2d_4
+val_22
+val_26instance_norm_2node_instance_norm_2"InstanceNormalization*
+epsilon¨≈'7†JÈ
+	namespace€: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.0.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.0.conv.unit0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_2: aten.instance_norm.defaultJŒ
+pkg.torch.onnx.class_hierarchy´['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J 
+pkg.torch.onnx.fx_nodeØ%instance_norm_2 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_4, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})JÇ
+pkg.torch.onnx.name_scopes„['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.conv', 'model.1.submodule.0.conv.unit0', 'model.1.submodule.0.conv.unit0.adn', 'model.1.submodule.0.conv.unit0.adn.N', 'instance_norm_2']J·	
+pkg.torch.onnx.stack_trace¬	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+‰
+instance_norm_2
+val_27prelu_2node_prelu_2"PReluJŒ
+	namespace¿: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.0.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.0.conv.unit0.adn.A: torch.nn.modules.activation.PReLU/prelu_2: aten.prelu.defaultJª
+pkg.torch.onnx.class_hierarchyò['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J¿
+pkg.torch.onnx.fx_node•%prelu_2 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_2, %p_model_1_submodule_0_conv_unit0_adn_a_weight), kwargs = {})J˙
+pkg.torch.onnx.name_scopes€['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.conv', 'model.1.submodule.0.conv.unit0', 'model.1.submodule.0.conv.unit0.adn', 'model.1.submodule.0.conv.unit0.adn.A', 'prelu_2']J€	
+pkg.torch.onnx.stack_traceº	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+…
+prelu_2
+*model.1.submodule.0.conv.unit1.conv.weight
+(model.1.submodule.0.conv.unit1.conv.biasconv2d_5node_conv2d_5"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†JÇ
+	namespaceÙ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.0.conv.unit1.conv: torch.nn.modules.conv.Conv2d/conv2d_5: aten.conv2d.defaultJê
+pkg.torch.onnx.class_hierarchyÌ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jˆ
+pkg.torch.onnx.fx_node€%conv2d_5 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu_2, %p_model_1_submodule_0_conv_unit1_conv_weight, %p_model_1_submodule_0_conv_unit1_conv_bias, [1, 1], [1, 1]), kwargs = {})J‘
+pkg.torch.onnx.name_scopesµ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.conv', 'model.1.submodule.0.conv.unit1', 'model.1.submodule.0.conv.unit1.conv', 'conv2d_5']JÎ
+pkg.torch.onnx.stack_traceÃFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ﬁ
+conv2d_5
+val_22
+val_26instance_norm_3node_instance_norm_3"InstanceNormalization*
+epsilon¨≈'7†JÈ
+	namespace€: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.0.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.0.conv.unit1.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_3: aten.instance_norm.defaultJŒ
+pkg.torch.onnx.class_hierarchy´['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J 
+pkg.torch.onnx.fx_nodeØ%instance_norm_3 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_5, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})JÇ
+pkg.torch.onnx.name_scopes„['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.conv', 'model.1.submodule.0.conv.unit1', 'model.1.submodule.0.conv.unit1.adn', 'model.1.submodule.0.conv.unit1.adn.N', 'instance_norm_3']J·	
+pkg.torch.onnx.stack_trace¬	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+‰
+instance_norm_3
+val_36prelu_3node_prelu_3"PReluJŒ
+	namespace¿: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.0.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.0.conv.unit1.adn.A: torch.nn.modules.activation.PReLU/prelu_3: aten.prelu.defaultJª
+pkg.torch.onnx.class_hierarchyò['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J¿
+pkg.torch.onnx.fx_node•%prelu_3 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_3, %p_model_1_submodule_0_conv_unit1_adn_a_weight), kwargs = {})J˙
+pkg.torch.onnx.name_scopes€['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'model.1.submodule.0.conv', 'model.1.submodule.0.conv.unit1', 'model.1.submodule.0.conv.unit1.adn', 'model.1.submodule.0.conv.unit1.adn.A', 'prelu_3']J€	
+pkg.torch.onnx.stack_traceº	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+©
+prelu_3
+conv2d_3add_1
+node_add_1"AddJ™
+	namespaceú: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/add_1: aten.add.TensorJë
+pkg.torch.onnx.class_hierarchyÓ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jç
+pkg.torch.onnx.fx_nodes%add_1 : [num_users=3] = call_function[target=torch.ops.aten.add.Tensor](args = (%prelu_3, %conv2d_3), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.0', 'add_1']JΩ
+pkg.torch.onnx.stack_traceûFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+Ñ
+add_1
+/model.1.submodule.1.submodule.0.residual.weight
+-model.1.submodule.1.submodule.0.residual.biasconv2d_6node_conv2d_6"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jê
+	namespaceÇ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.residual: torch.nn.modules.conv.Conv2d/conv2d_6: aten.conv2d.defaultJì
+pkg.torch.onnx.class_hierarchy['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J˛
+pkg.torch.onnx.fx_node„%conv2d_6 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%add_1, %p_model_1_submodule_1_submodule_0_residual_weight, %p_model_1_submodule_1_submodule_0_residual_bias, [2, 2], [1, 1]), kwargs = {})Jﬂ
+pkg.torch.onnx.name_scopes¿['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.residual', 'conv2d_6']J˙
+pkg.torch.onnx.stack_trace€File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 316, in forward
+    res: torch.Tensor = self.residual(x)  # create the additive residual from x
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+˝
+add_1
+6model.1.submodule.1.submodule.0.conv.unit0.conv.weight
+4model.1.submodule.1.submodule.0.conv.unit0.conv.biasconv2d_7node_conv2d_7"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jæ
+	namespace∞: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.0.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_7: aten.conv2d.defaultJÓ
+pkg.torch.onnx.class_hierarchyÀ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jå
+pkg.torch.onnx.fx_nodeÒ%conv2d_7 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%add_1, %p_model_1_submodule_1_submodule_0_conv_unit0_conv_weight, %p_model_1_submodule_1_submodule_0_conv_unit0_conv_bias, [2, 2], [1, 1]), kwargs = {})Jº
+pkg.torch.onnx.name_scopesù['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.conv', 'model.1.submodule.1.submodule.0.conv.unit0', 'model.1.submodule.1.submodule.0.conv.unit0.conv', 'conv2d_7']JÒ
+
+pkg.torch.onnx.stack_trace“
+File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+˛
+conv2d_7
+val_40
+val_44instance_norm_4node_instance_norm_4"InstanceNormalization*
+epsilon¨≈'7†J±
+	namespace£: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.0.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.0.conv.unit0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_4: aten.instance_norm.defaultJ¨
+pkg.torch.onnx.class_hierarchyâ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J 
+pkg.torch.onnx.fx_nodeØ%instance_norm_4 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_7, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopes◊['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.conv', 'model.1.submodule.1.submodule.0.conv.unit0', 'model.1.submodule.1.submodule.0.conv.unit0.adn', 'model.1.submodule.1.submodule.0.conv.unit0.adn.N', 'instance_norm_4']JÁ
+pkg.torch.onnx.stack_trace»File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+ê
+instance_norm_4
+val_45prelu_4node_prelu_4"PReluJñ
+	namespaceà: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.0.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.0.conv.unit0.adn.A: torch.nn.modules.activation.PReLU/prelu_4: aten.prelu.defaultJô
+pkg.torch.onnx.class_hierarchyˆ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']JÃ
+pkg.torch.onnx.fx_node±%prelu_4 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_4, %p_model_1_submodule_1_submodule_0_conv_unit0_adn_a_weight), kwargs = {})JÓ
+pkg.torch.onnx.name_scopesœ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.conv', 'model.1.submodule.1.submodule.0.conv.unit0', 'model.1.submodule.1.submodule.0.conv.unit0.adn', 'model.1.submodule.1.submodule.0.conv.unit0.adn.A', 'prelu_4']J·
+pkg.torch.onnx.stack_trace¬File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+Å
+prelu_4
+6model.1.submodule.1.submodule.0.conv.unit1.conv.weight
+4model.1.submodule.1.submodule.0.conv.unit1.conv.biasconv2d_8node_conv2d_8"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jæ
+	namespace∞: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.0.conv.unit1.conv: torch.nn.modules.conv.Conv2d/conv2d_8: aten.conv2d.defaultJÓ
+pkg.torch.onnx.class_hierarchyÀ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jé
+pkg.torch.onnx.fx_nodeÛ%conv2d_8 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu_4, %p_model_1_submodule_1_submodule_0_conv_unit1_conv_weight, %p_model_1_submodule_1_submodule_0_conv_unit1_conv_bias, [1, 1], [1, 1]), kwargs = {})Jº
+pkg.torch.onnx.name_scopesù['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.conv', 'model.1.submodule.1.submodule.0.conv.unit1', 'model.1.submodule.1.submodule.0.conv.unit1.conv', 'conv2d_8']JÒ
+
+pkg.torch.onnx.stack_trace“
+File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+˛
+conv2d_8
+val_40
+val_44instance_norm_5node_instance_norm_5"InstanceNormalization*
+epsilon¨≈'7†J±
+	namespace£: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.0.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.0.conv.unit1.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_5: aten.instance_norm.defaultJ¨
+pkg.torch.onnx.class_hierarchyâ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J 
+pkg.torch.onnx.fx_nodeØ%instance_norm_5 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_8, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})Jˆ
+pkg.torch.onnx.name_scopes◊['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.conv', 'model.1.submodule.1.submodule.0.conv.unit1', 'model.1.submodule.1.submodule.0.conv.unit1.adn', 'model.1.submodule.1.submodule.0.conv.unit1.adn.N', 'instance_norm_5']JÁ
+pkg.torch.onnx.stack_trace»File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+ê
+instance_norm_5
+val_54prelu_5node_prelu_5"PReluJñ
+	namespaceà: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.0.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.0.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.0.conv.unit1.adn.A: torch.nn.modules.activation.PReLU/prelu_5: aten.prelu.defaultJô
+pkg.torch.onnx.class_hierarchyˆ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']JÃ
+pkg.torch.onnx.fx_node±%prelu_5 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_5, %p_model_1_submodule_1_submodule_0_conv_unit1_adn_a_weight), kwargs = {})JÓ
+pkg.torch.onnx.name_scopesœ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'model.1.submodule.1.submodule.0.conv', 'model.1.submodule.1.submodule.0.conv.unit1', 'model.1.submodule.1.submodule.0.conv.unit1.adn', 'model.1.submodule.1.submodule.0.conv.unit1.adn.A', 'prelu_5']J·
+pkg.torch.onnx.stack_trace¬File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+Î
+prelu_5
+conv2d_6add_2
+node_add_2"AddJ¬
+	namespace¥: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.0: monai.networks.blocks.convolutions.ResidualUnit/add_2: aten.add.TensorJÔ
+pkg.torch.onnx.class_hierarchyÃ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jç
+pkg.torch.onnx.fx_nodes%add_2 : [num_users=3] = call_function[target=torch.ops.aten.add.Tensor](args = (%prelu_5, %conv2d_6), kwargs = {})J∞
+pkg.torch.onnx.name_scopesë['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.0', 'add_2']J√
+pkg.torch.onnx.stack_trace§File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+ˆ
+add_2
+9model.1.submodule.1.submodule.1.submodule.residual.weight
+7model.1.submodule.1.submodule.1.submodule.residual.biasconv2d_9node_conv2d_9"Conv*
+group†*
+pads@ @ @ @ †*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†J˜
+	namespaceÈ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.residual: torch.nn.modules.conv.Conv2d/conv2d_9: aten.conv2d.defaultJ»
+pkg.torch.onnx.class_hierarchy•['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JÇ
+pkg.torch.onnx.fx_nodeÁ%conv2d_9 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%add_2, %p_model_1_submodule_1_submodule_1_submodule_residual_weight, %p_model_1_submodule_1_submodule_1_submodule_residual_bias), kwargs = {})Jñ
+pkg.torch.onnx.name_scopes˜['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.residual', 'conv2d_9']JÅ
+
+pkg.torch.onnx.stack_trace‚	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 316, in forward
+    res: torch.Tensor = self.residual(x)  # create the additive residual from x
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+¨
+add_2
+@model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.weight
+>model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.bias	conv2d_10node_conv2d_10"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†J∫
+	namespace¨: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1.submodule.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.1.submodule.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_10: aten.conv2d.defaultJ£
+pkg.torch.onnx.class_hierarchyÄ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J°
+pkg.torch.onnx.fx_nodeÜ%conv2d_10 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%add_2, %p_model_1_submodule_1_submodule_1_submodule_conv_unit0_conv_weight, %p_model_1_submodule_1_submodule_1_submodule_conv_unit0_conv_bias, [1, 1], [1, 1]), kwargs = {})Jà
+pkg.torch.onnx.name_scopesÈ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.conv', 'model.1.submodule.1.submodule.1.submodule.conv.unit0', 'model.1.submodule.1.submodule.1.submodule.conv.unit0.conv', 'conv2d_10']J¯
+pkg.torch.onnx.stack_traceŸFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ñ
+	conv2d_10
+val_58
+val_62instance_norm_6node_instance_norm_6"InstanceNormalization*
+epsilon¨≈'7†J∂
+	namespace®: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1.submodule.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.1.submodule.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.1.submodule.conv.unit0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_6: aten.instance_norm.defaultJ·
+pkg.torch.onnx.class_hierarchyæ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']JÀ
+pkg.torch.onnx.fx_node∞%instance_norm_6 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_10, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})JÀ
+pkg.torch.onnx.name_scopes¨['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.conv', 'model.1.submodule.1.submodule.1.submodule.conv.unit0', 'model.1.submodule.1.submodule.1.submodule.conv.unit0.adn', 'model.1.submodule.1.submodule.1.submodule.conv.unit0.adn.N', 'instance_norm_6']JÓ
+pkg.torch.onnx.stack_traceœFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+∞
+instance_norm_6
+val_63prelu_6node_prelu_6"PReluJõ
+	namespaceç: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1.submodule.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.1.submodule.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.1.submodule.conv.unit0.adn.A: torch.nn.modules.activation.PReLU/prelu_6: aten.prelu.defaultJŒ
+pkg.torch.onnx.class_hierarchy´['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J÷
+pkg.torch.onnx.fx_nodeª%prelu_6 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_6, %p_model_1_submodule_1_submodule_1_submodule_conv_unit0_adn_a_weight), kwargs = {})J√
+pkg.torch.onnx.name_scopes§['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.conv', 'model.1.submodule.1.submodule.1.submodule.conv.unit0', 'model.1.submodule.1.submodule.1.submodule.conv.unit0.adn', 'model.1.submodule.1.submodule.1.submodule.conv.unit0.adn.A', 'prelu_6']JË
+pkg.torch.onnx.stack_trace…File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+∞
+prelu_6
+@model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.weight
+>model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.bias	conv2d_11node_conv2d_11"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†J∫
+	namespace¨: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1.submodule.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.1.submodule.conv.unit1.conv: torch.nn.modules.conv.Conv2d/conv2d_11: aten.conv2d.defaultJ£
+pkg.torch.onnx.class_hierarchyÄ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J£
+pkg.torch.onnx.fx_nodeà%conv2d_11 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu_6, %p_model_1_submodule_1_submodule_1_submodule_conv_unit1_conv_weight, %p_model_1_submodule_1_submodule_1_submodule_conv_unit1_conv_bias, [1, 1], [1, 1]), kwargs = {})Jà
+pkg.torch.onnx.name_scopesÈ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.conv', 'model.1.submodule.1.submodule.1.submodule.conv.unit1', 'model.1.submodule.1.submodule.1.submodule.conv.unit1.conv', 'conv2d_11']J¯
+pkg.torch.onnx.stack_traceŸFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ñ
+	conv2d_11
+val_58
+val_62instance_norm_7node_instance_norm_7"InstanceNormalization*
+epsilon¨≈'7†J∂
+	namespace®: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1.submodule.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.1.submodule.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.1.submodule.conv.unit1.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_7: aten.instance_norm.defaultJ·
+pkg.torch.onnx.class_hierarchyæ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']JÀ
+pkg.torch.onnx.fx_node∞%instance_norm_7 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_11, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})JÀ
+pkg.torch.onnx.name_scopes¨['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.conv', 'model.1.submodule.1.submodule.1.submodule.conv.unit1', 'model.1.submodule.1.submodule.1.submodule.conv.unit1.adn', 'model.1.submodule.1.submodule.1.submodule.conv.unit1.adn.N', 'instance_norm_7']JÓ
+pkg.torch.onnx.stack_traceœFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+∞
+instance_norm_7
+val_72prelu_7node_prelu_7"PReluJõ
+	namespaceç: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.1.submodule.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1.submodule.conv.unit1: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.1.submodule.conv.unit1.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.1.submodule.conv.unit1.adn.A: torch.nn.modules.activation.PReLU/prelu_7: aten.prelu.defaultJŒ
+pkg.torch.onnx.class_hierarchy´['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J÷
+pkg.torch.onnx.fx_nodeª%prelu_7 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_7, %p_model_1_submodule_1_submodule_1_submodule_conv_unit1_adn_a_weight), kwargs = {})J√
+pkg.torch.onnx.name_scopes§['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1.submodule.conv', 'model.1.submodule.1.submodule.1.submodule.conv.unit1', 'model.1.submodule.1.submodule.1.submodule.conv.unit1.adn', 'model.1.submodule.1.submodule.1.submodule.conv.unit1.adn.A', 'prelu_7']JË
+pkg.torch.onnx.stack_trace…File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+±
+prelu_7
+conv2d_9add_3
+node_add_3"AddJü
+	namespaceë: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule.1.submodule: monai.networks.blocks.convolutions.ResidualUnit/add_3: aten.add.TensorJ§
+pkg.torch.onnx.class_hierarchyÅ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jç
+pkg.torch.onnx.fx_nodes%add_3 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%prelu_7, %conv2d_9), kwargs = {})J›
+pkg.torch.onnx.name_scopesæ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'model.1.submodule.1.submodule.1.submodule', 'add_3']J 
+pkg.torch.onnx.stack_trace´File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+Ë
+add_2
+add_3catnode_cat"Concat*
+axis†J√
+	namespaceµ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/cat: aten.cat.defaultJÚ
+pkg.torch.onnx.class_hierarchyœ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'aten.cat.default']Jå
+pkg.torch.onnx.fx_noder%cat : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%add_2, %add_3], 1), kwargs = {})JÆ
+pkg.torch.onnx.name_scopesè['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.1', 'cat']J∏
+pkg.torch.onnx.stack_traceôFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 131, in forward
+    return torch.cat([x, y], dim=self.dim)
+ò
+cat
+-model.1.submodule.1.submodule.2.0.conv.weight
++model.1.submodule.1.submodule.2.0.conv.biasconvolutionnode_convolution"ConvTranspose*
+group†*
+auto_pad"NOTSET†*
+strides@@†*
+pads@@@@†*
+output_padding@@†*
+	dilations@@†*
+kernel_shape@@†JÁ
+	namespaceŸ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.2.0.conv: torch.nn.modules.conv.ConvTranspose2d/convolution: aten.convolution.defaultJ…
+pkg.torch.onnx.class_hierarchy¶['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.ConvTranspose2d', 'aten.convolution.default']Jô
+pkg.torch.onnx.fx_node˛%convolution : [num_users=1] = call_function[target=torch.ops.aten.convolution.default](args = (%cat, %p_model_1_submodule_1_submodule_2_0_conv_weight, %p_model_1_submodule_1_submodule_2_0_conv_bias, [2, 2], [1, 1], [1, 1], True, [1, 1], 1), kwargs = {})JÖ
+pkg.torch.onnx.name_scopesÊ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.0', 'model.1.submodule.1.submodule.2.0.conv', 'convolution']Jû	
+pkg.torch.onnx.stack_traceˇFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 1198, in forward
+    return F.conv_transpose2d(
+è
+convolution
+val_22
+val_26instance_norm_8node_instance_norm_8"InstanceNormalization*
+epsilon¨≈'7†J¿
+	namespace≤: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.2.0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.2.0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_8: aten.instance_norm.defaultJ˘
+pkg.torch.onnx.class_hierarchy÷['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']JÕ
+pkg.torch.onnx.fx_node≤%instance_norm_8 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%convolution, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})J≥
+pkg.torch.onnx.name_scopesî['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.0', 'model.1.submodule.1.submodule.2.0.adn', 'model.1.submodule.1.submodule.2.0.adn.N', 'instance_norm_8']JŸ	
+pkg.torch.onnx.stack_trace∫	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  [Previous line repeated 1 more time]
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+í
+instance_norm_8
+val_81prelu_8node_prelu_8"PReluJ•
+	namespaceó: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.2.0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.2.0.adn.A: torch.nn.modules.activation.PReLU/prelu_8: aten.prelu.defaultJÊ
+pkg.torch.onnx.class_hierarchy√['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J√
+pkg.torch.onnx.fx_node®%prelu_8 : [num_users=2] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_8, %p_model_1_submodule_1_submodule_2_0_adn_a_weight), kwargs = {})J´
+pkg.torch.onnx.name_scopeså['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.0', 'model.1.submodule.1.submodule.2.0.adn', 'model.1.submodule.1.submodule.2.0.adn.A', 'prelu_8']J”	
+pkg.torch.onnx.stack_trace¥	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  [Previous line repeated 1 more time]
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+∞
+prelu_8
+8model.1.submodule.1.submodule.2.1.conv.unit0.conv.weight
+6model.1.submodule.1.submodule.2.1.conv.unit0.conv.bias	conv2d_12node_conv2d_12"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jé
+	namespaceÄ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.2.1.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.2.1.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_12: aten.conv2d.defaultJó
+pkg.torch.onnx.class_hierarchyÙ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jì
+pkg.torch.onnx.fx_node¯%conv2d_12 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu_8, %p_model_1_submodule_1_submodule_2_1_conv_unit0_conv_weight, %p_model_1_submodule_1_submodule_2_1_conv_unit0_conv_bias, [1, 1], [1, 1]), kwargs = {})JË
+pkg.torch.onnx.name_scopes…['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.1', 'model.1.submodule.1.submodule.2.1.conv', 'model.1.submodule.1.submodule.2.1.conv.unit0', 'model.1.submodule.1.submodule.2.1.conv.unit0.conv', 'conv2d_12']J
+pkg.torch.onnx.stack_trace—File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+¶
+	conv2d_12
+val_22
+val_26instance_norm_9node_instance_norm_9"InstanceNormalization*
+epsilon¨≈'7†JÇ
+	namespaceÙ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.2.1.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.2.1.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.2.1.conv.unit0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_9: aten.instance_norm.defaultJ’
+pkg.torch.onnx.class_hierarchy≤['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']JÀ
+pkg.torch.onnx.fx_node∞%instance_norm_9 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_12, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})J£
+pkg.torch.onnx.name_scopesÑ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.1', 'model.1.submodule.1.submodule.2.1.conv', 'model.1.submodule.1.submodule.2.1.conv.unit0', 'model.1.submodule.1.submodule.2.1.conv.unit0.adn', 'model.1.submodule.1.submodule.2.1.conv.unit0.adn.N', 'instance_norm_9']JÊ
+pkg.torch.onnx.stack_trace«File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+∏
+instance_norm_9
+val_90prelu_9node_prelu_9"PReluJÁ
+	namespaceŸ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.1.submodule.2.1.conv: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.1.submodule.2.1.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.1.submodule.2.1.conv.unit0.adn.A: torch.nn.modules.activation.PReLU/prelu_9: aten.prelu.defaultJ¬
+pkg.torch.onnx.class_hierarchyü['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']JŒ
+pkg.torch.onnx.fx_node≥%prelu_9 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_9, %p_model_1_submodule_1_submodule_2_1_conv_unit0_adn_a_weight), kwargs = {})Jõ
+pkg.torch.onnx.name_scopes¸['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.1', 'model.1.submodule.1.submodule.2.1.conv', 'model.1.submodule.1.submodule.2.1.conv.unit0', 'model.1.submodule.1.submodule.2.1.conv.unit0.adn', 'model.1.submodule.1.submodule.2.1.conv.unit0.adn.A', 'prelu_9']J‡
+pkg.torch.onnx.stack_trace¡File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+ˇ
+prelu_9
+prelu_8add_4
+node_add_4"AddJã
+	namespace˝: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/add_4: aten.add.TensorJò
+pkg.torch.onnx.class_hierarchyı['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jå
+pkg.torch.onnx.fx_noder%add_4 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%prelu_9, %prelu_8), kwargs = {})J’
+pkg.torch.onnx.name_scopes∂['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'model.1.submodule.1.submodule', 'model.1.submodule.1.submodule.2', 'model.1.submodule.1.submodule.2.1', 'add_4']J¬
+pkg.torch.onnx.stack_trace£File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+∞
+add_1
+add_4cat_1
+node_cat_1"Concat*
+axis†J≠
+	namespaceü: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.1: monai.networks.layers.simplelayers.SkipConnection/cat_1: aten.cat.defaultJî
+pkg.torch.onnx.class_hierarchyÒ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'aten.cat.default']Jé
+pkg.torch.onnx.fx_nodet%cat_1 : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%add_1, %add_4], 1), kwargs = {})Jk
+pkg.torch.onnx.name_scopesM['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.1', 'cat_1']J≤
+pkg.torch.onnx.stack_traceìFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 131, in forward
+    return torch.cat([x, y], dim=self.dim)
+Ü
+cat_1
+!model.1.submodule.2.0.conv.weight
+model.1.submodule.2.0.conv.biasconvolution_1node_convolution_1"ConvTranspose*
+group†*
+auto_pad"NOTSET†*
+strides@@†*
+pads@@@@†*
+output_padding@@†*
+	dilations@@†*
+kernel_shape@@†Jπ
+	namespace´: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.2.0.conv: torch.nn.modules.conv.ConvTranspose2d/convolution_1: aten.convolution.defaultJÎ
+pkg.torch.onnx.class_hierarchy»['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.ConvTranspose2d', 'aten.convolution.default']JÖ
+pkg.torch.onnx.fx_nodeÍ%convolution_1 : [num_users=1] = call_function[target=torch.ops.aten.convolution.default](args = (%cat_1, %p_model_1_submodule_2_0_conv_weight, %p_model_1_submodule_2_0_conv_bias, [2, 2], [1, 1], [1, 1], True, [1, 1], 1), kwargs = {})J´
+pkg.torch.onnx.name_scopeså['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.0', 'model.1.submodule.2.0.conv', 'convolution_1']Jò
+pkg.torch.onnx.stack_trace˘File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 1198, in forward
+    return F.conv_transpose2d(
+é
+convolution_1
+val_3
+val_7instance_norm_10node_instance_norm_10"InstanceNormalization*
+epsilon¨≈'7†JÖ
+	namespace˜: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.2.0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.2.0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_10: aten.instance_norm.defaultJõ
+pkg.torch.onnx.class_hierarchy¯['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J–
+pkg.torch.onnx.fx_nodeµ%instance_norm_10 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%convolution_1, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})JÃ
+pkg.torch.onnx.name_scopes≠['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.0', 'model.1.submodule.2.0.adn', 'model.1.submodule.2.0.adn.N', 'instance_norm_10']J”
+pkg.torch.onnx.stack_trace¥File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  [Previous line repeated 1 more time]
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+Ö
+instance_norm_10
+val_99prelu_10node_prelu_10"PReluJÍ
+	namespace‹: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.2.0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.2.0.adn.A: torch.nn.modules.activation.PReLU/prelu_10: aten.prelu.defaultJà
+pkg.torch.onnx.class_hierarchyÂ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']Jπ
+pkg.torch.onnx.fx_nodeû%prelu_10 : [num_users=2] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_10, %p_model_1_submodule_2_0_adn_a_weight), kwargs = {})Jƒ
+pkg.torch.onnx.name_scopes•['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.0', 'model.1.submodule.2.0.adn', 'model.1.submodule.2.0.adn.A', 'prelu_10']JÕ
+pkg.torch.onnx.stack_traceÆFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  [Previous line repeated 1 more time]
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+‚
+prelu_10
+,model.1.submodule.2.1.conv.unit0.conv.weight
+*model.1.submodule.2.1.conv.unit0.conv.bias	conv2d_13node_conv2d_13"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†J∆
+	namespace∏: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.2.1.conv: torch.nn.modules.container.Sequential/model.1.submodule.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.2.1.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_13: aten.conv2d.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J¸
+pkg.torch.onnx.fx_node·%conv2d_13 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu_10, %p_model_1_submodule_2_1_conv_unit0_conv_weight, %p_model_1_submodule_2_1_conv_unit0_conv_bias, [1, 1], [1, 1]), kwargs = {})JÙ
+pkg.torch.onnx.name_scopes’['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.1', 'model.1.submodule.2.1.conv', 'model.1.submodule.2.1.conv.unit0', 'model.1.submodule.2.1.conv.unit0.conv', 'conv2d_13']JÍ	
+pkg.torch.onnx.stack_traceÀ	File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+Ò
+	conv2d_13
+val_3
+val_7instance_norm_11node_instance_norm_11"InstanceNormalization*
+epsilon¨≈'7†JØ
+	namespace°: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.2.1.conv: torch.nn.modules.container.Sequential/model.1.submodule.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.2.1.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.2.1.conv.unit0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_11: aten.instance_norm.defaultJ˜
+pkg.torch.onnx.class_hierarchy‘['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']JÃ
+pkg.torch.onnx.fx_node±%instance_norm_11 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%conv2d_13, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})J§
+pkg.torch.onnx.name_scopesÖ['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.1', 'model.1.submodule.2.1.conv', 'model.1.submodule.2.1.conv.unit0', 'model.1.submodule.2.1.conv.unit0.adn', 'model.1.submodule.2.1.conv.unit0.adn.N', 'instance_norm_11']J‡
+
+pkg.torch.onnx.stack_trace¡
+File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+¸
+instance_norm_11
+val_108prelu_11node_prelu_11"PReluJî
+	namespaceÜ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.1.submodule.2.1.conv: torch.nn.modules.container.Sequential/model.1.submodule.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.1.submodule.2.1.conv.unit0.adn: monai.networks.blocks.acti_norm.ADN/model.1.submodule.2.1.conv.unit0.adn.A: torch.nn.modules.activation.PReLU/prelu_11: aten.prelu.defaultJ‰
+pkg.torch.onnx.class_hierarchy¡['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']Jƒ
+pkg.torch.onnx.fx_node©%prelu_11 : [num_users=1] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_11, %p_model_1_submodule_2_1_conv_unit0_adn_a_weight), kwargs = {})Jú
+pkg.torch.onnx.name_scopes˝['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.1', 'model.1.submodule.2.1.conv', 'model.1.submodule.2.1.conv.unit0', 'model.1.submodule.2.1.conv.unit0.adn', 'model.1.submodule.2.1.conv.unit0.adn.A', 'prelu_11']J⁄
+
+pkg.torch.onnx.stack_traceª
+File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+™
+prelu_11
+prelu_10add_5
+node_add_5"AddJÁ
+	namespaceŸ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/model.1.submodule: torch.nn.modules.container.Sequential/model.1.submodule.2: torch.nn.modules.container.Sequential/model.1.submodule.2.1: monai.networks.blocks.convolutions.ResidualUnit/add_5: aten.add.TensorJ∫
+pkg.torch.onnx.class_hierarchyó['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_5 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%prelu_11, %prelu_10), kwargs = {})JÑ
+pkg.torch.onnx.name_scopesf['', 'model', 'model.1', 'model.1.submodule', 'model.1.submodule.2', 'model.1.submodule.2.1', 'add_5']Jº
+pkg.torch.onnx.stack_traceùFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 128, in forward
+    y = self.submodule(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+ú
+add
+add_5cat_2
+node_cat_2"Concat*
+axis†J≠
+	namespaceü: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.1: monai.networks.layers.simplelayers.SkipConnection/cat_2: aten.cat.defaultJ∂
+pkg.torch.onnx.class_hierarchyì['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'monai.networks.layers.simplelayers.SkipConnection', 'aten.cat.default']Jå
+pkg.torch.onnx.fx_noder%cat_2 : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%add, %add_5], 1), kwargs = {})J?
+pkg.torch.onnx.name_scopes!['', 'model', 'model.1', 'cat_2']J¨
+pkg.torch.onnx.stack_traceçFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/layers/simplelayers.py", line 131, in forward
+    return torch.cat([x, y], dim=self.dim)
+î
+cat_2
+model.2.0.conv.weight
+model.2.0.conv.biasconvolution_2node_convolution_2"ConvTranspose*
+group†*
+auto_pad"NOTSET†*
+strides@@†*
+pads@@@@†*
+output_padding@@†*
+	dilations@@†*
+kernel_shape@@†J°
+	namespaceì: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.2: torch.nn.modules.container.Sequential/model.2.0: monai.networks.blocks.convolutions.Convolution/model.2.0.conv: torch.nn.modules.conv.ConvTranspose2d/convolution_2: aten.convolution.defaultJç
+pkg.torch.onnx.class_hierarchyÍ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.ConvTranspose2d', 'aten.convolution.default']JÌ
+pkg.torch.onnx.fx_node“%convolution_2 : [num_users=1] = call_function[target=torch.ops.aten.convolution.default](args = (%cat_2, %p_model_2_0_conv_weight, %p_model_2_0_conv_bias, [2, 2], [1, 1], [1, 1], True, [1, 1], 1), kwargs = {})Jf
+pkg.torch.onnx.name_scopesH['', 'model', 'model.2', 'model.2.0', 'model.2.0.conv', 'convolution_2']Jí
+pkg.torch.onnx.stack_traceÛFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 1198, in forward
+    return F.conv_transpose2d(
+∏
+convolution_2
+val_112
+val_116instance_norm_12node_instance_norm_12"InstanceNormalization*
+epsilon¨≈'7†J·
+	namespace”: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.2: torch.nn.modules.container.Sequential/model.2.0: monai.networks.blocks.convolutions.Convolution/model.2.0.adn: monai.networks.blocks.acti_norm.ADN/model.2.0.adn.N: torch.nn.modules.instancenorm.InstanceNorm2d/instance_norm_12: aten.instance_norm.defaultJΩ
+pkg.torch.onnx.class_hierarchyö['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.instancenorm.InstanceNorm2d', 'aten.instance_norm.default']J–
+pkg.torch.onnx.fx_nodeµ%instance_norm_12 : [num_users=1] = call_function[target=torch.ops.aten.instance_norm.default](args = (%convolution_2, None, None, None, None, True, 0.1, 1e-05, False), kwargs = {})J{
+pkg.torch.onnx.name_scopes]['', 'model', 'model.2', 'model.2.0', 'model.2.0.adn', 'model.2.0.adn.N', 'instance_norm_12']JÕ
+pkg.torch.onnx.stack_traceÆFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  [Previous line repeated 1 more time]
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+†
+instance_norm_12
+val_117prelu_12node_prelu_12"PReluJ∆
+	namespace∏: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.2: torch.nn.modules.container.Sequential/model.2.0: monai.networks.blocks.convolutions.Convolution/model.2.0.adn: monai.networks.blocks.acti_norm.ADN/model.2.0.adn.A: torch.nn.modules.activation.PReLU/prelu_12: aten.prelu.defaultJ™
+pkg.torch.onnx.class_hierarchyá['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'monai.networks.blocks.acti_norm.ADN', 'torch.nn.modules.activation.PReLU', 'aten.prelu.default']J≠
+pkg.torch.onnx.fx_nodeí%prelu_12 : [num_users=2] = call_function[target=torch.ops.aten.prelu.default](args = (%instance_norm_12, %p_model_2_0_adn_a_weight), kwargs = {})Js
+pkg.torch.onnx.name_scopesU['', 'model', 'model.2', 'model.2.0', 'model.2.0.adn', 'model.2.0.adn.A', 'prelu_12']J«
+pkg.torch.onnx.stack_trace®File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  [Previous line repeated 1 more time]
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py", line 1649, in forward
+    return F.prelu(input, self.weight)
+¡
+prelu_12
+ model.2.1.conv.unit0.conv.weight
+model.2.1.conv.unit0.conv.bias	conv2d_14node_conv2d_14"Conv*
+group†*
+pads@@@@†*
+auto_pad"NOTSET†*
+strides@@†*
+	dilations@@†*
+kernel_shape@@†Jñ
+	namespaceà: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.2: torch.nn.modules.container.Sequential/model.2.1: monai.networks.blocks.convolutions.ResidualUnit/model.2.1.conv: torch.nn.modules.container.Sequential/model.2.1.conv.unit0: monai.networks.blocks.convolutions.Convolution/model.2.1.conv.unit0.conv: torch.nn.modules.conv.Conv2d/conv2d_14: aten.conv2d.defaultJ€
+pkg.torch.onnx.class_hierarchy∏['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.Convolution', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J‰
+pkg.torch.onnx.fx_node…%conv2d_14 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%prelu_12, %p_model_2_1_conv_unit0_conv_weight, %p_model_2_1_conv_unit0_conv_bias, [1, 1], [1, 1]), kwargs = {})Jó
+pkg.torch.onnx.name_scopesy['', 'model', 'model.2', 'model.2.1', 'model.2.1.conv', 'model.2.1.conv.unit0', 'model.2.1.conv.unit0.conv', 'conv2d_14']J‰
+pkg.torch.onnx.stack_trace≈File "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 317, in forward
+    cx: torch.Tensor = self.conv(x)  # apply x to sequence of operations
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ë
+
+	conv2d_14
+prelu_12segmentation_logits
+node_add_6"AddJ€
+	namespaceÕ: monai.networks.nets.unet.UNet/model: torch.nn.modules.container.Sequential/model.2: torch.nn.modules.container.Sequential/model.2.1: monai.networks.blocks.convolutions.ResidualUnit/add_6: aten.add.TensorJ‹
+pkg.torch.onnx.class_hierarchyπ['monai.networks.nets.unet.UNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'monai.networks.blocks.convolutions.ResidualUnit', 'aten.add.Tensor']Jè
+pkg.torch.onnx.fx_nodeu%add_6 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%conv2d_14, %prelu_12), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'model', 'model.2', 'model.2.1', 'add_6']J∂
+pkg.torch.onnx.stack_traceóFile "/usr/local/lib/python3.13/dist-packages/monai/networks/nets/unet.py", line 298, in forward
+    x = self.model(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/monai/networks/blocks/convolutions.py", line 318, in forward
+    return cx + res  # add the residual to the output
+main_graph*mBmodel.0.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset0j
+length576p*dBmodel.0.conv.unit0.conv.biasJ@
+É>€âˇ=÷üòæó/+>µo°>bsÜ>¥≈<æ77›ΩıN>Av>!åæ1Jèæ–X\=(ˆ§Ω≈å¥º,Y=*dBmodel.0.conv.unit1.conv.biasJ@É0=Z1 Ω tCΩfHÂºOŸÇ=‘∂ºpÏ4Ω˙Ωg=5âΩùïu=Ÿ0;“2uΩeãë<CêºÇ<¶Ω‡µŒ<*hBmodel.0.residual.weightj#
+locationkneelens_unet.onnx.dataj
+offset576j
+length576p*]Bmodel.0.residual.biasJ@îLûæﬁúΩŸgFæ”[å>ÓˇL=À=l¥I>£æNj‘Ω£R*>5»%=–˚æâÈQ>o<X<¢-[>⁄7ê>*± B(model.1.submodule.0.conv.unit0.conv.biasJÄhˆ¬:àõ≥<—Û2º˘ôΩÜˇ=ä ÏºAcòΩ$¨Ñ=beÄΩ5ﬁ!º∏4=j«i=8rúªêî=]ÄQºîèÜ=ïﬂ=g	=ÍuåΩ(6©ºV”y<<±Ü=CYΩ¢Æ=»c=ˆ∂fΩ˝KnΩÉΩëΩı  <rQˆ∫Ÿ“ºà=*± B(model.1.submodule.0.conv.unit1.conv.biasJÄ∏eΩe¬"Ωwß=Ω©zΩ¯ïπªÏë;°›&=É'úº“PÚºÕåL=≈¡é<Ÿ}I=È¯(ΩlGΩcXeº–pH=”∑Ω}mPª&D	=ÅúíªM]Ω?~XΩ&∏–<n‚º…bæ<ÄKΩ¨ <ÄZΩ˚™W=Qÿ?ºÑª-<s'‰º*™ B!model.1.submodule.0.residual.biasJÄœ¬ Ωø©∞ΩÂøîΩ,p>b<=4ÒΩ¨áΩ«ıHΩ”íºÀ∆h<öπVΩ¬´TΩÀ`2∫KWíª:4õΩo*í=„ô9í;2uåºÃZQ=0ÚR<ÚNΩò&–< øã=+µºÛ„Í=ò|!Ω–⁄ëΩï»πá«‘ª≤I+=e]±Ω*Ä@B4model.1.submodule.1.submodule.0.conv.unit0.conv.biasj#
+locationkneelens_unet.onnx.dataj
+offset1152j
+length256p*Ä@B4model.1.submodule.1.submodule.0.conv.unit1.conv.biasj#
+locationkneelens_unet.onnx.dataj
+offset1408j
+length256p*y@B-model.1.submodule.1.submodule.0.residual.biasj#
+locationkneelens_unet.onnx.dataj
+offset1664j
+length256p*ãÄB>model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.biasj#
+locationkneelens_unet.onnx.dataj
+offset1920j
+length512p*ãÄB>model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.biasj#
+locationkneelens_unet.onnx.dataj
+offset2432j
+length512p*ÑÄB7model.1.submodule.1.submodule.1.submodule.residual.biasj#
+locationkneelens_unet.onnx.dataj
+offset2944j
+length512p*¥ B+model.1.submodule.1.submodule.2.0.conv.biasJÄ›ß4=∏r*Ω{EΩ>•;X4;Äk=çÈ'∫(Äg=>∑-=Æ5Œª+	Ω]=W=P∆ºÚP=ÕN&=Xd=ÛSΩ-7µºîHΩΩ.ΩÔ2=g<Æ(•ºÚiΩ“∑Ω&Kê<K∫∞<¢8<È^ΩÕv–<ì3#=*ø B6model.1.submodule.1.submodule.2.1.conv.unit0.conv.biasJÄ}IΩìŒEª‡Â?ΩáOd=±Ù£<⁄˘´<Gô(=ÆHFΩ†Ω;·§ªÉÉ(=Ø“nΩ¯≥˚ºx€+=L´ºàà<U∆^=¬ÄΩò≤<=I‡ΩﬁÄΩŸ|'ª–Àr∫y™ 9o€]=Ê	ΩÜ4="˚$=s¬Q=È≤^=_[=H<SΩ*gBmodel.1.submodule.2.0.conv.biasJ@äùºa)çΩüÊÑ=≈sàºœ·èΩ$“Õ∫vîΩ"ù]ΩkWa;5öõ;|ûΩ%ÒÊ<Ö[#ΩtEΩèõÖ=˜w!Ω*rB*model.1.submodule.2.1.conv.unit0.conv.biasJ@zÏª∑¥®<˛<õΩpˇN=As:<ˇ6Ω≠«mΩ!ÀåΩCπïΩÁ≥ΩW õ=†áºóÏ†ΩÁΩ";ºY‰ö=*+Bmodel.2.0.conv.biasJm÷ö=¶Å[={"ÈΩØuÖ=*rB model.2.1.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset3456j
+length576p*6Bmodel.2.1.conv.unit0.conv.biasJëD¶>æŒ˘ΩRì@æ æ*qBmodel.0.conv.unit1.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset4032j
+length9216p* B*model.1.submodule.0.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset13248j
+length18432p*  B*model.1.submodule.0.conv.unit1.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset31680j
+length36864p*x B#model.1.submodule.0.residual.weightj#
+locationkneelens_unet.onnx.dataj
+offset68544j
+length18432p*ã@ B6model.1.submodule.1.submodule.0.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset86976j
+length73728p*ç@@B6model.1.submodule.1.submodule.0.conv.unit1.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset160704j
+length147456p*Ö@ B/model.1.submodule.1.submodule.0.residual.weightj#
+locationkneelens_unet.onnx.dataj
+offset308160j
+length73728p*òÄ@B@model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset381888j
+length294912p*ôÄÄB@model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset676800j
+length589824p*ëÄ@B9model.1.submodule.1.submodule.1.submodule.residual.weightj#
+locationkneelens_unet.onnx.dataj
+offset1266624j
+length32768p*Ü¿ B-model.1.submodule.1.submodule.2.0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset1299392j
+length221184p*è  B8model.1.submodule.1.submodule.2.1.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset1520576j
+length36864p*x@B!model.1.submodule.2.0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset1557440j
+length36864p*ÇB,model.1.submodule.2.1.conv.unit0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset1594304j
+length9216p*k Bmodel.2.0.conv.weightj#
+locationkneelens_unet.onnx.dataj
+offset1603520j
+length4608p*MBval_3J@  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?*MBval_7J@                                                                *Bval_9JŒRÖ>*Bval_18J®Ãk>*è Bval_22JÄ  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?*è Bval_26JÄ                                                                                                                                *Bval_27J$w>*Bval_36Jb^>*U@Bval_40j#
+locationkneelens_unet.onnx.dataj
+offset1608128j
+length256p*U@Bval_44j#
+locationkneelens_unet.onnx.dataj
+offset1608384j
+length256p*Bval_45J;8`>*Bval_54J§}z>*VÄBval_58j#
+locationkneelens_unet.onnx.dataj
+offset1608640j
+length512p*VÄBval_62j#
+locationkneelens_unet.onnx.dataj
+offset1609152j
+length512p*Bval_63J¿+R>*Bval_72JœÓ_>*Bval_81JYJ>*Bval_90J.q?>*Bval_99J1f¸=*Bval_108J™vî>*Bval_112J  Ä?  Ä?  Ä?  Ä?*Bval_116J                *Bval_117J∑8>ZÀ
+	input_mri
+
+
+
+Ä
+Ä"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexbú
+segmentation_logits
+
+
+
+Ä
+Ä"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"*
+!pkg.torch.onnx.original_node_nameadd_6j¸
+model.0.conv.unit0.conv.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"E
+!pkg.torch.onnx.original_node_name p_model_0_conv_unit0_conv_weightjÏ
+model.0.conv.unit0.conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"C
+!pkg.torch.onnx.original_node_namep_model_0_conv_unit0_conv_biasjÏ
+model.0.conv.unit1.conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"C
+!pkg.torch.onnx.original_node_namep_model_0_conv_unit1_conv_biasjÓ
+model.0.residual.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone">
+!pkg.torch.onnx.original_node_namep_model_0_residual_weightjﬁ
+model.0.residual.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"<
+!pkg.torch.onnx.original_node_namep_model_0_residual_biasjÑ
+(model.1.submodule.0.conv.unit0.conv.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"O
+!pkg.torch.onnx.original_node_name*p_model_1_submodule_0_conv_unit0_conv_biasjÑ
+(model.1.submodule.0.conv.unit1.conv.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"O
+!pkg.torch.onnx.original_node_name*p_model_1_submodule_0_conv_unit1_conv_biasjˆ
+!model.1.submodule.0.residual.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"H
+!pkg.torch.onnx.original_node_name#p_model_1_submodule_0_residual_biasjú
+4model.1.submodule.1.submodule.0.conv.unit0.conv.bias
+
+
+@"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"[
+!pkg.torch.onnx.original_node_name6p_model_1_submodule_1_submodule_0_conv_unit0_conv_biasjú
+4model.1.submodule.1.submodule.0.conv.unit1.conv.bias
+
+
+@"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"[
+!pkg.torch.onnx.original_node_name6p_model_1_submodule_1_submodule_0_conv_unit1_conv_biasjé
+-model.1.submodule.1.submodule.0.residual.bias
+
+
+@"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"T
+!pkg.torch.onnx.original_node_name/p_model_1_submodule_1_submodule_0_residual_biasj±
+>model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.bias
+	
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"e
+!pkg.torch.onnx.original_node_name@p_model_1_submodule_1_submodule_1_submodule_conv_unit0_conv_biasj±
+>model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.bias
+	
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"e
+!pkg.torch.onnx.original_node_name@p_model_1_submodule_1_submodule_1_submodule_conv_unit1_conv_biasj£
+7model.1.submodule.1.submodule.1.submodule.residual.bias
+	
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"^
+!pkg.torch.onnx.original_node_name9p_model_1_submodule_1_submodule_1_submodule_residual_biasjä
++model.1.submodule.1.submodule.2.0.conv.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"R
+!pkg.torch.onnx.original_node_name-p_model_1_submodule_1_submodule_2_0_conv_biasj†
+6model.1.submodule.1.submodule.2.1.conv.unit0.conv.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"]
+!pkg.torch.onnx.original_node_name8p_model_1_submodule_1_submodule_2_1_conv_unit0_conv_biasjÚ
+model.1.submodule.2.0.conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"F
+!pkg.torch.onnx.original_node_name!p_model_1_submodule_2_0_conv_biasjà
+*model.1.submodule.2.1.conv.unit0.conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"Q
+!pkg.torch.onnx.original_node_name,p_model_1_submodule_2_1_conv_unit0_conv_biasj⁄
+model.2.0.conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone":
+!pkg.torch.onnx.original_node_namep_model_2_0_conv_biasjÄ
+ model.2.1.conv.unit0.conv.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"G
+!pkg.torch.onnx.original_node_name"p_model_2_1_conv_unit0_conv_weightj
+model.2.1.conv.unit0.conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"E
+!pkg.torch.onnx.original_node_name p_model_2_1_conv_unit0_conv_biasj¸
+model.0.conv.unit1.conv.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"E
+!pkg.torch.onnx.original_node_name p_model_0_conv_unit1_conv_weightjî
+*model.1.submodule.0.conv.unit0.conv.weight
+
+ 
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"Q
+!pkg.torch.onnx.original_node_name,p_model_1_submodule_0_conv_unit0_conv_weightjî
+*model.1.submodule.0.conv.unit1.conv.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"Q
+!pkg.torch.onnx.original_node_name,p_model_1_submodule_0_conv_unit1_conv_weightjÜ
+#model.1.submodule.0.residual.weight
+
+ 
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"J
+!pkg.torch.onnx.original_node_name%p_model_1_submodule_0_residual_weightj¨
+6model.1.submodule.1.submodule.0.conv.unit0.conv.weight
+
+@
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"]
+!pkg.torch.onnx.original_node_name8p_model_1_submodule_1_submodule_0_conv_unit0_conv_weightj¨
+6model.1.submodule.1.submodule.0.conv.unit1.conv.weight
+
+@
+@
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"]
+!pkg.torch.onnx.original_node_name8p_model_1_submodule_1_submodule_0_conv_unit1_conv_weightjû
+/model.1.submodule.1.submodule.0.residual.weight
+
+@
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"V
+!pkg.torch.onnx.original_node_name1p_model_1_submodule_1_submodule_0_residual_weightj¡
+@model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.weight
+
+Ä
+@
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"g
+!pkg.torch.onnx.original_node_nameBp_model_1_submodule_1_submodule_1_submodule_conv_unit0_conv_weightj¬
+@model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.weight
+
+Ä
+Ä
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"g
+!pkg.torch.onnx.original_node_nameBp_model_1_submodule_1_submodule_1_submodule_conv_unit1_conv_weightj≥
+9model.1.submodule.1.submodule.1.submodule.residual.weight
+
+Ä
+@
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"`
+!pkg.torch.onnx.original_node_name;p_model_1_submodule_1_submodule_1_submodule_residual_weightjõ
+-model.1.submodule.1.submodule.2.0.conv.weight
+
+¿
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"T
+!pkg.torch.onnx.original_node_name/p_model_1_submodule_1_submodule_2_0_conv_weightj∞
+8model.1.submodule.1.submodule.2.1.conv.unit0.conv.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"_
+!pkg.torch.onnx.original_node_name:p_model_1_submodule_1_submodule_2_1_conv_unit0_conv_weightjÇ
+!model.1.submodule.2.0.conv.weight
+
+@
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"H
+!pkg.torch.onnx.original_node_name#p_model_1_submodule_2_0_conv_weightjò
+,model.1.submodule.2.1.conv.unit0.conv.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"S
+!pkg.torch.onnx.original_node_name.p_model_1_submodule_2_1_conv_unit0_conv_weightjÍ
+model.2.0.conv.weight
+
+ 
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"<
+!pkg.torch.onnx.original_node_namep_model_2_0_conv_weightjd
+val_3
+
+
+"O
+$pkg.onnxscript.optimizer.folded_from'['conv2d_1', 'val_0', 'val_1', 'val_2']jd
+val_7
+
+
+"O
+$pkg.onnxscript.optimizer.folded_from'['conv2d_1', 'val_4', 'val_5', 'val_6']ju
+val_9
+
+
+
+
+"T
+$pkg.onnxscript.optimizer.folded_from,['model.0.conv.unit0.adn.A.weight', 'val_8']jv
+val_18
+
+
+
+
+"T
+$pkg.onnxscript.optimizer.folded_from,['model.0.conv.unit1.adn.A.weight', 'val_8']jh
+val_22
+
+
+ "R
+$pkg.onnxscript.optimizer.folded_from*['conv2d_4', 'val_19', 'val_20', 'val_21']jh
+val_26
+
+
+ "R
+$pkg.onnxscript.optimizer.folded_from*['conv2d_4', 'val_23', 'val_24', 'val_25']jÇ
+val_27
+
+
+
+
+"`
+$pkg.onnxscript.optimizer.folded_from8['model.1.submodule.0.conv.unit0.adn.A.weight', 'val_8']jÇ
+val_36
+
+
+
+
+"`
+$pkg.onnxscript.optimizer.folded_from8['model.1.submodule.0.conv.unit1.adn.A.weight', 'val_8']jh
+val_40
+
+
+@"R
+$pkg.onnxscript.optimizer.folded_from*['conv2d_7', 'val_37', 'val_38', 'val_39']jh
+val_44
+
+
+@"R
+$pkg.onnxscript.optimizer.folded_from*['conv2d_7', 'val_41', 'val_42', 'val_43']jé
+val_45
+
+
+
+
+"l
+$pkg.onnxscript.optimizer.folded_fromD['model.1.submodule.1.submodule.0.conv.unit0.adn.A.weight', 'val_8']jé
+val_54
+
+
+
+
+"l
+$pkg.onnxscript.optimizer.folded_fromD['model.1.submodule.1.submodule.0.conv.unit1.adn.A.weight', 'val_8']jj
+val_58
+	
+Ä"S
+$pkg.onnxscript.optimizer.folded_from+['conv2d_10', 'val_55', 'val_56', 'val_57']jj
+val_62
+	
+Ä"S
+$pkg.onnxscript.optimizer.folded_from+['conv2d_10', 'val_59', 'val_60', 'val_61']jò
+val_63
+
+
+
+
+"v
+$pkg.onnxscript.optimizer.folded_fromN['model.1.submodule.1.submodule.1.submodule.conv.unit0.adn.A.weight', 'val_8']jò
+val_72
+
+
+
+
+"v
+$pkg.onnxscript.optimizer.folded_fromN['model.1.submodule.1.submodule.1.submodule.conv.unit1.adn.A.weight', 'val_8']jÖ
+val_81
+
+
+
+
+"c
+$pkg.onnxscript.optimizer.folded_from;['model.1.submodule.1.submodule.2.0.adn.A.weight', 'val_8']jê
+val_90
+
+
+
+
+"n
+$pkg.onnxscript.optimizer.folded_fromF['model.1.submodule.1.submodule.2.1.conv.unit0.adn.A.weight', 'val_8']jy
+val_99
+
+
+
+
+"W
+$pkg.onnxscript.optimizer.folded_from/['model.1.submodule.2.0.adn.A.weight', 'val_8']jÖ
+val_108
+
+
+
+
+"b
+$pkg.onnxscript.optimizer.folded_from:['model.1.submodule.2.1.conv.unit0.adn.A.weight', 'val_8']jq
+val_112
+
+
+"Z
+$pkg.onnxscript.optimizer.folded_from2['convolution_2', 'val_109', 'val_110', 'val_111']jq
+val_116
+
+
+"Z
+$pkg.onnxscript.optimizer.folded_from2['convolution_2', 'val_113', 'val_114', 'val_115']jn
+val_117
+
+
+
+
+"K
+$pkg.onnxscript.optimizer.folded_from#['model.2.0.adn.A.weight', 'val_8']j"
+conv2d
+
+
+
+Ä
+Äj$
+conv2d_1
+
+
+
+Ä
+Äj)
+instance_norm
+
+
+
+Ä
+Äj!
+prelu
+
+
+
+Ä
+Äj$
+conv2d_2
+
+
+
+Ä
+Äj+
+instance_norm_1
+
+
+
+Ä
+Äj#
+prelu_1
+
+
+
+Ä
+Äj
+add
+
+
+
+Ä
+Äj"
+conv2d_3
+
+
+ 
+@
+@j"
+conv2d_4
+
+
+ 
+@
+@j)
+instance_norm_2
+
+
+ 
+@
+@j!
+prelu_2
+
+
+ 
+@
+@j"
+conv2d_5
+
+
+ 
+@
+@j)
+instance_norm_3
+
+
+ 
+@
+@j!
+prelu_3
+
+
+ 
+@
+@j
+add_1
+
+
+ 
+@
+@j"
+conv2d_6
+
+
+@
+ 
+ j"
+conv2d_7
+
+
+@
+ 
+ j)
+instance_norm_4
+
+
+@
+ 
+ j!
+prelu_4
+
+
+@
+ 
+ j"
+conv2d_8
+
+
+@
+ 
+ j)
+instance_norm_5
+
+
+@
+ 
+ j!
+prelu_5
+
+
+@
+ 
+ j
+add_2
+
+
+@
+ 
+ j#
+conv2d_9
+
+
+Ä
+ 
+ j$
+	conv2d_10
+
+
+Ä
+ 
+ j*
+instance_norm_6
+
+
+Ä
+ 
+ j"
+prelu_6
+
+
+Ä
+ 
+ j$
+	conv2d_11
+
+
+Ä
+ 
+ j*
+instance_norm_7
+
+
+Ä
+ 
+ j"
+prelu_7
+
+
+Ä
+ 
+ j 
+add_3
+
+
+Ä
+ 
+ j
+cat
+
+
+¿
+ 
+ j%
+convolution
+
+
+ 
+@
+@j)
+instance_norm_8
+
+
+ 
+@
+@j!
+prelu_8
+
+
+ 
+@
+@j#
+	conv2d_12
+
+
+ 
+@
+@j)
+instance_norm_9
+
+
+ 
+@
+@j!
+prelu_9
+
+
+ 
+@
+@j
+add_4
+
+
+ 
+@
+@j
+cat_1
+
+
+@
+@
+@j)
+convolution_1
+
+
+
+Ä
+Äj,
+instance_norm_10
+
+
+
+Ä
+Äj$
+prelu_10
+
+
+
+Ä
+Äj%
+	conv2d_13
+
+
+
+Ä
+Äj,
+instance_norm_11
+
+
+
+Ä
+Äj$
+prelu_11
+
+
+
+Ä
+Äj!
+add_5
+
+
+
+Ä
+Äj!
+cat_2
+
+
+ 
+Ä
+Äj)
+convolution_2
+
+
+
+Ä
+Äj,
+instance_norm_12
+
+
+
+Ä
+Äj$
+prelu_12
+
+
+
+Ä
+Äj%
+	conv2d_14
+
+
+
+Ä
+ÄÇÔ*
+0pkg.torch.export.ExportedProgram.graph_signature∫*
+# inputs
+p_model_0_conv_unit0_conv_weight: PARAMETER target='model.0.conv.unit0.conv.weight'
+p_model_0_conv_unit0_conv_bias: PARAMETER target='model.0.conv.unit0.conv.bias'
+p_model_0_conv_unit0_adn_a_weight: PARAMETER target='model.0.conv.unit0.adn.A.weight'
+p_model_0_conv_unit1_conv_weight: PARAMETER target='model.0.conv.unit1.conv.weight'
+p_model_0_conv_unit1_conv_bias: PARAMETER target='model.0.conv.unit1.conv.bias'
+p_model_0_conv_unit1_adn_a_weight: PARAMETER target='model.0.conv.unit1.adn.A.weight'
+p_model_0_residual_weight: PARAMETER target='model.0.residual.weight'
+p_model_0_residual_bias: PARAMETER target='model.0.residual.bias'
+p_model_1_submodule_0_conv_unit0_conv_weight: PARAMETER target='model.1.submodule.0.conv.unit0.conv.weight'
+p_model_1_submodule_0_conv_unit0_conv_bias: PARAMETER target='model.1.submodule.0.conv.unit0.conv.bias'
+p_model_1_submodule_0_conv_unit0_adn_a_weight: PARAMETER target='model.1.submodule.0.conv.unit0.adn.A.weight'
+p_model_1_submodule_0_conv_unit1_conv_weight: PARAMETER target='model.1.submodule.0.conv.unit1.conv.weight'
+p_model_1_submodule_0_conv_unit1_conv_bias: PARAMETER target='model.1.submodule.0.conv.unit1.conv.bias'
+p_model_1_submodule_0_conv_unit1_adn_a_weight: PARAMETER target='model.1.submodule.0.conv.unit1.adn.A.weight'
+p_model_1_submodule_0_residual_weight: PARAMETER target='model.1.submodule.0.residual.weight'
+p_model_1_submodule_0_residual_bias: PARAMETER target='model.1.submodule.0.residual.bias'
+p_model_1_submodule_1_submodule_0_conv_unit0_conv_weight: PARAMETER target='model.1.submodule.1.submodule.0.conv.unit0.conv.weight'
+p_model_1_submodule_1_submodule_0_conv_unit0_conv_bias: PARAMETER target='model.1.submodule.1.submodule.0.conv.unit0.conv.bias'
+p_model_1_submodule_1_submodule_0_conv_unit0_adn_a_weight: PARAMETER target='model.1.submodule.1.submodule.0.conv.unit0.adn.A.weight'
+p_model_1_submodule_1_submodule_0_conv_unit1_conv_weight: PARAMETER target='model.1.submodule.1.submodule.0.conv.unit1.conv.weight'
+p_model_1_submodule_1_submodule_0_conv_unit1_conv_bias: PARAMETER target='model.1.submodule.1.submodule.0.conv.unit1.conv.bias'
+p_model_1_submodule_1_submodule_0_conv_unit1_adn_a_weight: PARAMETER target='model.1.submodule.1.submodule.0.conv.unit1.adn.A.weight'
+p_model_1_submodule_1_submodule_0_residual_weight: PARAMETER target='model.1.submodule.1.submodule.0.residual.weight'
+p_model_1_submodule_1_submodule_0_residual_bias: PARAMETER target='model.1.submodule.1.submodule.0.residual.bias'
+p_model_1_submodule_1_submodule_1_submodule_conv_unit0_conv_weight: PARAMETER target='model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.weight'
+p_model_1_submodule_1_submodule_1_submodule_conv_unit0_conv_bias: PARAMETER target='model.1.submodule.1.submodule.1.submodule.conv.unit0.conv.bias'
+p_model_1_submodule_1_submodule_1_submodule_conv_unit0_adn_a_weight: PARAMETER target='model.1.submodule.1.submodule.1.submodule.conv.unit0.adn.A.weight'
+p_model_1_submodule_1_submodule_1_submodule_conv_unit1_conv_weight: PARAMETER target='model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.weight'
+p_model_1_submodule_1_submodule_1_submodule_conv_unit1_conv_bias: PARAMETER target='model.1.submodule.1.submodule.1.submodule.conv.unit1.conv.bias'
+p_model_1_submodule_1_submodule_1_submodule_conv_unit1_adn_a_weight: PARAMETER target='model.1.submodule.1.submodule.1.submodule.conv.unit1.adn.A.weight'
+p_model_1_submodule_1_submodule_1_submodule_residual_weight: PARAMETER target='model.1.submodule.1.submodule.1.submodule.residual.weight'
+p_model_1_submodule_1_submodule_1_submodule_residual_bias: PARAMETER target='model.1.submodule.1.submodule.1.submodule.residual.bias'
+p_model_1_submodule_1_submodule_2_0_conv_weight: PARAMETER target='model.1.submodule.1.submodule.2.0.conv.weight'
+p_model_1_submodule_1_submodule_2_0_conv_bias: PARAMETER target='model.1.submodule.1.submodule.2.0.conv.bias'
+p_model_1_submodule_1_submodule_2_0_adn_a_weight: PARAMETER target='model.1.submodule.1.submodule.2.0.adn.A.weight'
+p_model_1_submodule_1_submodule_2_1_conv_unit0_conv_weight: PARAMETER target='model.1.submodule.1.submodule.2.1.conv.unit0.conv.weight'
+p_model_1_submodule_1_submodule_2_1_conv_unit0_conv_bias: PARAMETER target='model.1.submodule.1.submodule.2.1.conv.unit0.conv.bias'
+p_model_1_submodule_1_submodule_2_1_conv_unit0_adn_a_weight: PARAMETER target='model.1.submodule.1.submodule.2.1.conv.unit0.adn.A.weight'
+p_model_1_submodule_2_0_conv_weight: PARAMETER target='model.1.submodule.2.0.conv.weight'
+p_model_1_submodule_2_0_conv_bias: PARAMETER target='model.1.submodule.2.0.conv.bias'
+p_model_1_submodule_2_0_adn_a_weight: PARAMETER target='model.1.submodule.2.0.adn.A.weight'
+p_model_1_submodule_2_1_conv_unit0_conv_weight: PARAMETER target='model.1.submodule.2.1.conv.unit0.conv.weight'
+p_model_1_submodule_2_1_conv_unit0_conv_bias: PARAMETER target='model.1.submodule.2.1.conv.unit0.conv.bias'
+p_model_1_submodule_2_1_conv_unit0_adn_a_weight: PARAMETER target='model.1.submodule.2.1.conv.unit0.adn.A.weight'
+p_model_2_0_conv_weight: PARAMETER target='model.2.0.conv.weight'
+p_model_2_0_conv_bias: PARAMETER target='model.2.0.conv.bias'
+p_model_2_0_adn_a_weight: PARAMETER target='model.2.0.adn.A.weight'
+p_model_2_1_conv_unit0_conv_weight: PARAMETER target='model.2.1.conv.unit0.conv.weight'
+p_model_2_1_conv_unit0_conv_bias: PARAMETER target='model.2.1.conv.unit0.conv.bias'
+x: USER_INPUT
+
+# outputs
+add_6: USER_OUTPUT
+Ç8
+2pkg.torch.export.ExportedProgram.range_constraints{}B
+ 
