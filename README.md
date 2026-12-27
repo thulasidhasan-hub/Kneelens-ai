@@ -1,4 +1,4 @@
-## Live Demo
+## Live link
 
 - **Frontend (GitHub Pages):** [https://thulasidhasan-hub.github.io/Kneelens-ai/](https://thulasidhasan-hub.github.io/Kneelens-ai/)
 - **Backend API (Render):** [https://kneelens-ai.onrender.com](https://kneelens-ai.onrender.com)
